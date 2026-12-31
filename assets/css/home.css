@@ -82,3 +82,7 @@
   .carnet-card { grid-template-columns: 1fr; }
   .carnet-card .carnet-visual img { max-height: 200px; }
 }
+
+/* ---------- Sélecteur de langue ---------- */
+.nav .lang-switch{font-size:12px;letter-spacing:.12em;border:1px solid var(--line);padding:6px 10px;color:var(--muted)}
+.nav .lang-switch:hover{color:var(--gold);border-color:var(--gold)}

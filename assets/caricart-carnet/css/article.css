@@ -92,3 +92,7 @@
 .hero-intro{order:4;max-width:none}
 .hero-copy .textlink{order:5;justify-self:start}
 }
+
+/* ---------- Sélecteur de langue ---------- */
+.nav .lang-switch{font-size:12px;letter-spacing:.12em;border:1px solid var(--line);padding:6px 10px;color:var(--muted)}
+.nav .lang-switch:hover{color:var(--gold);border-color:var(--gold)}
