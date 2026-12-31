@@ -248,6 +248,14 @@
 }
 .insta-card .image-caption { padding-top: 10px; }
 
+/* ---------- Devis commande ---------- */
+.devis-line {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin: 6px 0 4px;
+}
+.devis-line strong { color: var(--gold); font-size: 30px; }
+
 /* ---------- Utilitaires ---------- */
 .text-center { text-align: center; }
 .mt-16 { margin-top: 16px; }

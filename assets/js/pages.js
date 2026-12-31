@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const form = document.getElementById("contact-form-mail");
   if (form) initMailtoForm(form);
+
+  const order = document.getElementById("order-form");
+  if (order) initOrderForm(order);
 });
 
 /* ---------- Bandeau statut des commandes ---------- */
@@ -174,6 +177,52 @@ function initMailtoForm(form) {
     location.href =
       "mailto:" + SITE_CONFIG.email +
       "?subject=" + encodeURIComponent("[Caric'Art] " + f.subject.value) +
+      "&body=" + encodeURIComponent(body);
+  });
+}
+
+/* ---------- Formulaire de commande + estimation ---------- */
+const PRIX_BASE = 90, PRIX_PERSONNE = 60, PRIX_COULEUR = 30;
+
+function initOrderForm(form) {
+  const devis = document.getElementById("devis");
+
+  function estimate() {
+    const p = parseInt(form.personnes.value, 10) || 1;
+    let price = PRIX_BASE + PRIX_PERSONNE * (p - 1);
+    if (form.style.value === "couleur") price += PRIX_COULEUR;
+    price += parseInt(
+      form.format.selectedOptions[0].dataset.price || 0, 10
+    );
+    price += parseInt(
+      form.taille.selectedOptions[0].dataset.price || 0, 10
+    );
+    devis.textContent = price + " €";
+    return price;
+  }
+
+  form.addEventListener("change", estimate);
+  estimate();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const body =
+      "=== COMMANDE CARICATURE ===\n" +
+      `Personnes : ${f.personnes.selectedOptions[0].text}\n` +
+      `Style : ${f.style.selectedOptions[0].text}\n` +
+      `Format : ${f.format.selectedOptions[0].text}\n` +
+      `Taille : ${f.taille.selectedOptions[0].text}\n` +
+      `Estimation : ${estimate()}\n\n` +
+      `Projet : ${f.message.value}\n\n` +
+      "=== COORDONNÉES ===\n" +
+      `Nom : ${f.name.value}\n` +
+      `E-mail : ${f.email.value}\n` +
+      `Adresse : ${f.adresse.value}\n` +
+      `Ville : ${f.ville.value}\n`;
+    location.href =
+      "mailto:" + SITE_CONFIG.email +
+      "?subject=" + encodeURIComponent("[Caric'Art] Demande de caricature personnalisée") +
       "&body=" + encodeURIComponent(body);
   });
 }

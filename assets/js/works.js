@@ -22,7 +22,7 @@ const WORKS = [
   { file: "images/works/real/earthsworld-8.jpeg", title: "Portrait Earthsworld", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
   { file: "images/works/real/earthsworld-9.jpeg", title: "La diva aux grandes lunettes", series: "earthsworld", category: "musique", desc: "Caricature de la série Earthsworld.", forSale: false },
   { file: "images/works/real/earthsworld-10.jpeg", title: "Le savant décoiffé", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
-  { file: "images/works/real/earthsworld-11.jpeg", title: "La mauvaise humeur", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
+  { file: "images/works/real/earthsworld-11.jpeg", title: "La mauvaise foi", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
   { file: "images/works/real/earthsworld-12.jpeg", title: "Le rocker aux lunettes", series: "earthsworld", category: "musique", desc: "Caricature de la série Earthsworld.", forSale: false },
   { file: "images/works/real/earthsworld-13.jpeg", title: "L'homme au chapeau de paille", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
   { file: "images/works/real/earthsworld-15.jpeg", title: "Le chapelier", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
