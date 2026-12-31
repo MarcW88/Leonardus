@@ -165,8 +165,7 @@ function initInstagramEmbeds() {
 function initMailtoForm(form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    sendForm(e.target, "[Caric'Art] Demande de caricature personnalisée", "merci.html",
-      "Estimation : " + estimate() + " EUR");
+    sendForm(e.target, "[Caric'Art] " + e.target.subject.value, "merci.html");
   });
 }
 
@@ -179,7 +178,7 @@ function sendForm(form, subject, redirect, extra) {
   if (extra) data.append("Estimation", extra);
   const btn = form.querySelector('button[type="submit"]');
   if (btn) btn.disabled = true;
-  fetch("https://formsubmit.co/ajax/contact@caricart.be", { method: "POST", body: data })
+  fetch("https://formsubmit.co/ajax/marc.williame@hotmail.com", { method: "POST", body: data })
     .then((r) => { if (r.ok) location.href = redirect; else throw 0; })
     .catch(() => {
       const f = form;
@@ -189,7 +188,7 @@ function sendForm(form, subject, redirect, extra) {
         (extra ? extra + "\n\n" : "") +
         f.message.value;
       const a = document.createElement("a");
-      a.href = "mailto:" + SITE_CONFIG.email + "?subject=" + encodeURIComponent(subject) +
+      a.href = "mailto:marc.williame@hotmail.com" + "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => { location.href = redirect; }, 250);
@@ -236,23 +235,7 @@ function initOrderForm(form) {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target;
-    const body =
-      "=== COMMANDE CARICATURE ===\n" +
-      `Personnes : ${f.personnes.selectedOptions[0].text}\n` +
-      `Style : ${f.style.selectedOptions[0].text}\n` +
-      `Format : ${f.format.selectedOptions[0].text}\n` +
-      `Taille : ${f.taille.selectedOptions[0].text}\n` +
-      `Prix : ${estimate()}\n` +
-      `Photos jointes : ${f.photos && f.photos.files.length ? [...f.photos.files].map((x) => x.name).join(", ") : "à joindre à l'e-mail"}\n\n` +
-      `Projet : ${f.message.value}\n\n` +
-      "=== COORDONNÉES ===\n" +
-      `Nom : ${f.elements['name'].value}\n` +
-      `E-mail : ${f.email.value}\n` +
-      `Adresse : ${f.adresse.value}\n` +
-      `Ville : ${f.ville.value}\n`;
-    const a=document.createElement("a");a.href="mailto:" + SITE_CONFIG.email +
-      "?subject=" + encodeURIComponent("[Caric'Art] Demande de caricature personnalisée") +
-      "&body=" + encodeURIComponent(body);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>{location.href="merci.html";},250);
+    sendForm(e.target, "[Caric'Art] Demande de caricature personnalisée", "merci.html",
+      "Estimation : " + estimate() + " EUR");
   });
 }
