@@ -30,3 +30,9 @@
 .figure-pair .in-article-figure{margin:0}
 .prose .credit-note{font-size:14px;color:#6b5340}
 @media(max-width:540px){.figure-pair{grid-template-columns:1fr}}
+
+.prose .in-article-figure.figure-small{max-width:330px}
+
+.prose .in-article-figure.figure-dark{background:#14110e;padding:22px;display:flex;flex-direction:column;align-items:center}
+.prose .in-article-figure.figure-dark img{max-width:520px}
+.prose .in-article-figure.figure-dark figcaption{color:#a08b74;text-align:center}

@@ -94,5 +94,12 @@
 }
 
 /* ---------- Sélecteur de langue ---------- */
-.nav .lang-switch{font-size:12px;letter-spacing:.12em;border:1px solid var(--line);padding:6px 10px;color:var(--muted)}
-.nav .lang-switch:hover{color:var(--gold);border-color:var(--gold)}
+.nav .lang-menu{position:relative}
+.nav .lang-btn{font-size:12px;letter-spacing:.12em;border:1px solid var(--line);padding:6px 10px;color:var(--muted);background:none;display:inline-flex;align-items:center;gap:6px}
+.nav .lang-btn:hover{color:var(--gold);border-color:var(--gold)}
+.nav .lang-list{display:none;position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;min-width:140px;background:var(--ink);border:1px solid var(--line);padding:6px 0;z-index:60}
+.nav .lang-menu:hover .lang-list,.nav .lang-menu:focus-within .lang-list{display:flex}
+.nav .lang-list a{padding:9px 14px;font-size:13px;color:var(--muted);white-space:nowrap}
+.nav .lang-list a:hover{color:var(--gold)}
+
+@media(max-width:780px){.nav .lang-menu{padding:10px 0}.nav .lang-list{position:static;border:0;border-top:1px solid var(--line)}}
