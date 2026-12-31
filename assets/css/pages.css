@@ -79,8 +79,10 @@
 .filter-btn.active { border-color: var(--gold); color: var(--gold); }
 
 /* ---------- Blocs de contenu ---------- */
-.prose { max-width: 720px; }
-.prose h2 { font-size: clamp(28px, 2.6vw, 40px); margin: 52px 0 16px; }
+.prose { max-width: 1280px; columns: 2; column-gap: clamp(40px, 5vw, 90px); }
+.prose h2 { font-size: clamp(26px, 2.4vw, 38px); margin: 40px 0 14px; break-inside: avoid; break-after: avoid; }
+.prose p, .prose ul { break-inside: avoid; }
+.prose .mt-32 { column-span: all; }
 .prose h2:first-child { margin-top: 0; }
 .prose p { margin: 14px 0; font-size: 16px; }
 .prose ul { margin: 14px 0; padding-left: 22px; color: var(--muted); }
@@ -337,6 +339,7 @@
   .page-hero { padding: 48px 0 40px; }
   .about-grid { grid-template-columns: 1fr; gap: 30px; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  .prose { columns: 1; max-width: 720px; }
 }
 @media (max-width: 540px) {
   .work-grid { grid-template-columns: 1fr; }
