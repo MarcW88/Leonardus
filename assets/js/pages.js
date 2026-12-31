@@ -101,9 +101,9 @@ function renderWorks(container, items) {
     .map(
       (w) => `
       <article class="work-card${w.wide ? " wide" : ""}">
-        <div class="frame">
+        <a class="frame" href="${w.file}" target="_blank" rel="noopener" title="Cliquer pour agrandir — ${w.title}">
           <img src="${w.file}" alt="${w.title} — ${CATEGORIES[w.category] || "caricature"}" loading="lazy">
-        </div>
+        </a>
         <div class="work-meta">
           <div class="work-cat">${CATEGORIES[w.category] || w.category}${w.year ? " · " + w.year : ""}</div>
           <div class="work-title">${w.title}</div>
