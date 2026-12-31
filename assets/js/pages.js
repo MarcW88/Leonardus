@@ -200,6 +200,21 @@ function initOrderForm(form) {
   form.addEventListener("change", estimate);
   estimate();
 
+  // Aperçu des photos sélectionnées
+  const fileInput = form.querySelector('input[type="file"]');
+  const preview = document.getElementById("photo-preview");
+  if (fileInput && preview) {
+    fileInput.addEventListener("change", () => {
+      preview.innerHTML = "";
+      [...fileInput.files].slice(0, 8).forEach((f) => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(f);
+        img.alt = f.name;
+        preview.appendChild(img);
+      });
+    });
+  }
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target;
@@ -209,7 +224,8 @@ function initOrderForm(form) {
       `Style : ${f.style.selectedOptions[0].text}\n` +
       `Format : ${f.format.selectedOptions[0].text}\n` +
       `Taille : ${f.taille.selectedOptions[0].text}\n` +
-      `Estimation : ${estimate()}\n\n` +
+      `Prix : ${estimate()}\n` +
+      `Photos jointes : ${f.photos && f.photos.files.length ? [...f.photos.files].map((x) => x.name).join(", ") : "à joindre à l'e-mail"}\n\n` +
       `Projet : ${f.message.value}\n\n` +
       "=== COORDONNÉES ===\n" +
       `Nom : ${f.name.value}\n` +

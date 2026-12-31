@@ -281,9 +281,34 @@
   border: 1px solid var(--line);
   background: var(--panel);
   padding: 12px;
+  align-self: center;
 }
-.photo-real img { width: 100%; height: auto; max-height: 430px; object-fit: cover; }
+.photo-real img { width: 100%; height: auto; max-height: 380px; object-fit: cover; }
 .photo-real figcaption { font-size: 12px; color: var(--muted); padding-top: 10px; text-align: center; }
+
+/* Témoignage : citation + étoiles, caricature mise en avant */
+.testimonial { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.testimonial .media img { max-height: 520px; }
+.quote-real { margin: 0; }
+.quote-real .stars { color: var(--gold); font-size: 20px; letter-spacing: 6px; margin-bottom: 14px; }
+.quote-real p { font-family: var(--serif); font-size: 17px; line-height: 1.65; color: var(--ivory); font-style: italic; }
+.quote-real footer { font-size: 13px; color: var(--gold); letter-spacing: .08em; margin-top: 16px; }
+@media (max-width: 780px) { .testimonial { grid-template-columns: 1fr; } }
+
+/* Formulaire : aperçu des photos jointes */
+.photo-input input[type="file"] {
+  border: 1px dashed var(--line);
+  background: transparent;
+  padding: 14px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}
+.photo-preview { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.photo-preview img {
+  width: 72px; height: 72px; object-fit: cover;
+  border: 1px solid var(--line);
+}
 
 /* ---------- Devis commande ---------- */
 .devis-line {

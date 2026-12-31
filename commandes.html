@@ -39,17 +39,11 @@
 </section>
 <section class="section">
 <div class="wrap">
-<div class="section-head"><h2>Exemples de commandes réalisées</h2></div>
-<div class="work-grid" data-gallery="portraits"></div>
-</div>
-</section>
-<section class="section">
-<div class="wrap">
 <div class="section-head"><h2>Composer votre caricature</h2></div>
 <div class="two-col" style="align-items:start">
 <div class="copy">
 <p>Chaque commande est une illustration personnalisée, dessinée à la main. Le prix évolue selon vos choix : nombre de personnes, noir & blanc ou couleur, format et finition.</p>
-<p class="notice mt-16">Le récapitulatif ci-contre est une estimation indicative — je confirme toujours le devis exact par e-mail avant de commencer.</p>
+<p class="notice mt-16">Le prix affiché est le tarif exact de la formule choisie — je confirme la faisabilité et le délai par e-mail avant de commencer.</p>
 <div class="faq mt-32">
 <details><summary>Quand les commandes sont-elles ouvertes ?</summary><div class="faq-body">J'ouvre les commandes par sessions de quelques semaines. Le bandeau en haut du site indique le statut en temps réel.</div></details>
 <details><summary>Quel est le délai ?</summary><div class="faq-body">Comptez 1 à 3 semaines selon la formule. Précisez la date de votre événement dans le message.</div></details>
@@ -86,6 +80,9 @@
 </select></label>
 </div>
 <label>Votre projet<textarea name="message" rows="3" placeholder="Qui dessiner, pour quelle occasion, date souhaitée…"></textarea></label>
+<label class="photo-input">Vos photos (2-3 par personne)<input type="file" name="photos" accept="image/*" multiple></label>
+<div class="photo-preview" id="photo-preview"></div>
+<p class="fine">Les photos sont affichées ici pour vérification — n'oubliez pas de les joindre à l'e-mail qui s'ouvrira.</p>
 <p class="label mt-16">Vos coordonnées</p>
 <div class="twocol">
 <label>Nom<input name="name" autocomplete="name" required></label>
@@ -95,13 +92,19 @@
 <label>Adresse<input name="adresse" autocomplete="street-address" placeholder="Rue, numéro"></label>
 <label>Ville<input name="ville" autocomplete="address-level2" placeholder="Code postal + ville"></label>
 </div>
-<div class="devis-line">Estimation : <strong id="devis">90 €</strong> <span class="note">(indicative, confirmée par e-mail)</span></div>
+<div class="devis-line">Prix : <strong id="devis">90 €</strong></div>
 <button class="btn primary" type="submit">Envoyer la demande</button>
 <p class="fine">Ce formulaire prépare un e-mail pré-rempli — je réponds sous 48 h.</p>
 </form>
 </div>
 </div>
-</section></main>
+</section><section class="section">
+<div class="wrap">
+<div class="section-head"><h2>Exemples de commandes réalisées</h2></div>
+<div class="work-grid" data-gallery="portraits"></div>
+</div>
+</section>
+</main>
 <footer class="footer">
 <div class="wrap">
 <a class="brand" href="index.html">caric'art<span>.</span></a>
@@ -121,4 +124,4 @@
 <script src="assets/js/home.js" defer></script>
 <script src="assets/js/pages.js" defer></script>
 </body>
-</html>
+</html
