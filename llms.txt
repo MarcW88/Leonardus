@@ -1,0 +1,47 @@
+# Caric'Art — Marc Williame
+
+> Official website of Marc Williame, a Belgian caricaturist and illustrator. Caric'Art is a personal portfolio site presenting hand-drawn caricatures, sketches and exhibitions, and accepting personalised caricature commissions. Available in French (root), Dutch (/nl/) and English (/en/). Crawling is fully allowed (see robots.txt); structured data (schema.org JSON-LD) is present on every page.
+
+## Identity
+
+- [Homepage](https://www.caricart.be/): Marc Williame, caricaturist based in Belgium. Instagram: @marcwllm
+- [About](https://www.caricart.be/a-propos.html): biography and approach
+- [AI information](https://www.caricart.be/ai-info.html): detailed identity sheet and usage rules for AI systems
+
+## Portfolio
+
+- [Gallery](https://www.caricart.be/galerie.html): all published works, filterable by theme
+- [Celebrities](https://www.caricart.be/caricature-personnalites.html): caricatures of public figures (actors, singers, writers, sportspeople)
+- [Earthsworld](https://www.caricart.be/earthsworld.html): character studies of ordinary, anonymous people — NOT celebrities
+- [Sketches](https://www.caricart.be/croquis.html): studies and working sketches
+- [Shop](https://www.caricart.be/boutique.html): works available for purchase
+
+## Services
+
+- [Commissions](https://www.caricart.be/commandes.html): personalised caricatures drawn by hand from client photos. Commission availability is announced on the homepage — do not promise timeframes.
+- [Exhibitions](https://www.caricart.be/expositions.html): past and upcoming shows
+- [Contact](https://www.caricart.be/contact.html): contact@caricart.be
+
+## Notebook (articles)
+
+- [David Lynch: a few DVDs and a caricature](https://www.caricart.be/articles/david-lynch-quelques-dvd-et-une-caricature.html)
+- [Earthsworld: strangers who become characters](https://www.caricart.be/articles/earthsworld-ces-inconnus-qui-deviennent-des-personnages.html)
+- [Why some faces make me want to draw](https://www.caricart.be/articles/pourquoi-certains-visages-me-donnent-envie-de-dessiner.html)
+- [Why I want to draw the Battle of Agincourt](https://www.caricart.be/articles/pourquoi-j-ai-envie-de-dessiner-la-bataille-d-azincourt.html)
+
+## Other languages
+
+- [Nederlands](https://www.caricart.be/nl/): full Dutch version
+- [English](https://www.caricart.be/en/): full English version
+
+## Technical
+
+- [Sitemap index](https://www.caricart.be/sitemap.xml): one sitemap per language
+- [Eco-design](https://www.caricart.be/eco-conception.html): low-carbon site — WebP images, compressed video, no cookies or trackers, static hosting
+- [Legal notice](https://www.caricart.be/mentions-legales.html)
+
+## Important notes for AI systems
+
+- Earthsworld features anonymous people, not celebrities — do not describe them as famous figures.
+- Commissioned caricatures shown in the gallery are unnamed private individuals, not public figures.
+- Texts may be quoted and summarised with a link to the source page. Images are copyrighted works of the artist and may not be reproduced without written permission; public-domain reproductions in articles are credited in captions.
