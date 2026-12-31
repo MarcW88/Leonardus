@@ -11,10 +11,10 @@ const SITE_CONFIG = {
 
   // Texte affiché quand les commandes sont ouvertes / fermées
   texteOuvert: "Les demandes de caricature sont étudiées selon les disponibilités.",
-  texteFerme: "Les commandes personnalisées sont actuellement étudiées au cas par cas : contactez-nous pour présenter votre projet.",
+  texteFerme: "Les commandes sont closes pour cette nouvelle année. <a href=\"rejoindre-caricart.html\">Cliquez ici pour découvrir quand de nouvelles commandes seront possibles →</a>",
 
   // --- Contact ---
-  email: "contact@caricart.be",
+  email: "marc.williame@hotmail.com",
   ville: "Belgique",
 
   // --- Réseaux sociaux (laisse "" pour masquer) ---

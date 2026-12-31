@@ -28,13 +28,13 @@
 /* Footer riche : colonnes À propos / Portfolio / Pratique */
 .footer{padding:44px 0 30px}
 .footer .wrap{display:block}
-.footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.8fr));gap:clamp(26px,4vw,64px);align-items:start}
+.footer .wrap.footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.8fr));gap:clamp(26px,4vw,64px);align-items:start}
 .footer-brand .brand{font-size:38px}
 .footer-brand p{font-size:13px;color:var(--muted);line-height:1.7;max-width:340px;margin-top:12px}
 .footer-col{display:flex;flex-direction:column;gap:9px;font-size:13px}
 .footer-title{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
 .footer-col a{color:var(--muted)}
 .footer-col a:hover{color:var(--ivory)}
-.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
-@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
-@media(max-width:540px){.footer-grid{grid-template-columns:1fr;gap:20px}}
+.footer .wrap.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
+@media(max-width:900px){.footer .wrap.footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:540px){.footer .wrap.footer-grid{grid-template-columns:1fr;gap:20px}}

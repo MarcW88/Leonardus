@@ -284,7 +284,32 @@ section:has(> .seo-extra:empty) { display: none; }
 .video-feature .copy ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .video-feature .copy ul b { color: var(--ivory); font-weight: 600; }
 .video-feature .insta-grid { justify-self: end; width: 100%; }
-.video-feature .insta-card { max-width: 400px; margin-left: auto; }
+.video-feature .insta-card { max-width: 400px; margin-left: auto; position: relative; z-index: 0; }
+/* Feuille fantôme décalée à gauche, façon ombre portée */
+.video-feature .insta-card::before {
+  content: "";
+  position: absolute;
+  top: 7%;
+  bottom: -5%;
+  left: -9%;
+  width: 78%;
+  background: rgba(220, 154, 98, .07);
+  border: 1px solid rgba(220, 154, 98, .28);
+  transform: rotate(-2.5deg);
+  z-index: -1;
+}
+.video-feature .insta-card::after {
+  content: "";
+  position: absolute;
+  top: -4%;
+  bottom: 12%;
+  left: -16%;
+  width: 34%;
+  background: rgba(220, 154, 98, .05);
+  border: 1px solid rgba(220, 154, 98, .16);
+  transform: rotate(-4deg);
+  z-index: -2;
+}
 .video-feature .insta-card video { max-height: 600px; }
 @media (max-width: 780px) {
   .video-feature { grid-template-columns: 1fr; gap: 24px; }
