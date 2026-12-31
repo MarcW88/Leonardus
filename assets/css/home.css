@@ -38,3 +38,9 @@
 .footer .wrap.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
 @media(max-width:900px){.footer .wrap.footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
 @media(max-width:540px){.footer .wrap.footer-grid{grid-template-columns:1fr;gap:20px}}
+
+/* Bandeau statut commandes (accueil) */
+.status-banner{text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;font-weight:600;border-bottom:1px solid var(--line)}
+.status-banner.open{background:var(--gold);color:#1b130d;border-color:var(--gold)}
+.status-banner.closed{background:var(--panel);color:var(--muted)}
+.status-banner a{color:inherit;text-decoration:underline}
