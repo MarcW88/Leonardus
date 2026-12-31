@@ -28,10 +28,9 @@ const SITE_CONFIG = {
   // Instagram ("https://www.instagram.com/reel/CXXXXXXXXXX/")
   // et/ou les vidéos locales placées dans assets/videos/.
   videos: {
-    earthsworld: { instagram: [], local: [] },
+    earthsworld: { instagram: ["https://www.instagram.com/marcwllm/reel/C9IPSXLKFyD/"], local: [] },
     expositions: { instagram: ["https://www.instagram.com/marcwllm/reel/DIjjlfcMqKQ/"], local: [] },
-    croquis:     { instagram: ["https://www.instagram.com/marcwllm/reel/C9IPSXLKFyD/",
-                              "https://www.instagram.com/marcwllm/reel/C_VxikUMFHp/"],
+    croquis:     { instagram: ["https://www.instagram.com/marcwllm/reel/C_VxikUMFHp/"],
                    local: [{ file: "assets/videos/timelapse-atelier.mp4", title: "Work in progress — de l'esquisse à la couleur" }] },
   },
 

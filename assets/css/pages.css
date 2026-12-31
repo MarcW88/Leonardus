@@ -223,17 +223,30 @@
 /* ---------- Vidéos Instagram ---------- */
 .insta-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 28px;
   align-items: start;
+  max-width: 1100px;
 }
 .insta-card {
   border: 1px solid var(--line);
   background: var(--panel);
-  padding: 14px;
+  padding: 16px;
 }
-.insta-card .instagram-media { margin: 0 !important; }
-.insta-card video { width: 100%; height: auto; display: block; background: #000; }
+.insta-card .instagram-media {
+  margin: 0 !important;
+  min-width: 100% !important;
+  min-height: 560px !important;
+}
+.insta-card video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+.insta-card .image-caption { padding-top: 10px; }
 
 /* ---------- Utilitaires ---------- */
 .text-center { text-align: center; }

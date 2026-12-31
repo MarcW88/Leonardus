@@ -34,15 +34,28 @@ function initYear() {
 }
 
 /* ---------- Galerie ---------- */
+function inSeries(w, s) {
+  return w.series === s || (w.also || []).includes(s);
+}
+
 function initGallery(container) {
   const mode = container.dataset.gallery || "all";
   let items = WORKS;
   if (mode === "forsale") {
     items = items.filter((w) => w.forSale);
+  } else if (mode === "personnalites") {
+    items = items.filter(
+      (w) => w.series === "celebrite" || w.series === "earthsworld"
+    );
   } else if (mode in SERIES) {
-    items = items.filter((w) => w.series === mode);
+    items = items.filter((w) => inSeries(w, mode));
   } else if (mode !== "all") {
-    items = items.filter((w) => w.category === mode);
+    // catégorie éditoriale : dessins finis uniquement (pas les croquis)
+    items = items.filter(
+      (w) =>
+        w.category === mode &&
+        (w.series === "celebrite" || w.series === "earthsworld")
+    );
   }
 
   const filterBar = document.querySelector("[data-filters]");
@@ -65,7 +78,7 @@ function initGallery(container) {
         .forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const cat = btn.dataset.cat;
-      const shown = cat === "all" ? items : items.filter((w) => w.series === cat);
+      const shown = cat === "all" ? items : items.filter((w) => inSeries(w, cat));
       renderWorks(container, shown);
     });
   }
