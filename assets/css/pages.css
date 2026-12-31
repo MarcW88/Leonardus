@@ -249,14 +249,30 @@
   background: var(--panel);
 }
 .insta-card video {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  max-height: 640px;
   display: block;
+  margin-inline: auto;
   background: #000;
 }
 .insta-card .image-caption { padding-top: 10px; }
+
+/* Montage référence + croquis (accueil, section croquis) */
+.media-link.montage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.media-link.montage img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
 
 /* Bloc vidéo intégré au narratif : texte + vidéo côte à côte */
 .video-feature {
@@ -275,25 +291,35 @@
   .video-feature .insta-card { max-width: 100%; }
 }
 
-/* Témoignage : photo réelle du destinataire */
+/* Témoignage : caricature mise en avant, photo du destinataire superposée */
+.testimonial { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); padding-bottom: 44px; }
+.testimonial .media { position: relative; }
+.testimonial .media > img { max-height: 540px; object-fit: contain; }
 .photo-real {
   margin: 0;
+  position: absolute;
+  right: -10px;
+  bottom: -26px;
+  width: 46%;
   border: 1px solid var(--line);
   background: var(--panel);
-  padding: 12px;
-  align-self: center;
+  padding: 8px;
+  transform: rotate(-3deg);
+  box-shadow: 0 14px 34px #0009;
 }
-.photo-real img { width: 100%; height: auto; max-height: 380px; object-fit: cover; }
-.photo-real figcaption { font-size: 12px; color: var(--muted); padding-top: 10px; text-align: center; }
+.photo-real img { width: 100%; height: auto; max-height: 240px; object-fit: cover; }
+.photo-real figcaption { font-size: 11px; color: var(--muted); padding-top: 8px; text-align: center; }
 
-/* Témoignage : citation + étoiles, caricature mise en avant */
-.testimonial { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
-.testimonial .media img { max-height: 520px; }
-.quote-real { margin: 0; }
+/* Témoignage : citation + étoiles */
+.quote-real { margin: 0; border-left: 1px solid var(--line); padding-left: clamp(20px, 3vw, 40px); }
 .quote-real .stars { color: var(--gold); font-size: 20px; letter-spacing: 6px; margin-bottom: 14px; }
 .quote-real p { font-family: var(--serif); font-size: 17px; line-height: 1.65; color: var(--ivory); font-style: italic; }
 .quote-real footer { font-size: 13px; color: var(--gold); letter-spacing: .08em; margin-top: 16px; }
-@media (max-width: 780px) { .testimonial { grid-template-columns: 1fr; } }
+@media (max-width: 780px) {
+  .testimonial { grid-template-columns: 1fr; }
+  .photo-real { position: static; width: 60%; margin: -60px auto 0; transform: rotate(-3deg); }
+  .quote-real { border-left: 0; padding-left: 0; padding-top: 20px; }
+}
 
 /* Formulaire : aperçu des photos jointes */
 .photo-input input[type="file"] {
