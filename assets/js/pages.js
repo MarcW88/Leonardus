@@ -95,10 +95,12 @@ function initGallery(container) {
 }
 
 function renderWorks(container, items) {
-  container.innerHTML = items
+  // regrouper : verticales d'abord, horizontales ensemble à la fin
+  const sorted = [...items].sort((a, b) => (a.wide ? 1 : 0) - (b.wide ? 1 : 0));
+  container.innerHTML = sorted
     .map(
       (w) => `
-      <article class="work-card">
+      <article class="work-card${w.wide ? " wide" : ""}">
         <div class="frame">
           <img src="${w.file}" alt="${w.title} — ${CATEGORIES[w.category] || "caricature"}" loading="lazy">
         </div>
@@ -145,23 +147,17 @@ function initInstagramEmbeds() {
         )
         .join("") +
       posts
-        .map(
-          (url) => `
+        .map((url) => {
+          const id = (url.match(/\/(?:reel|p|reels)\/([^/?]+)/) || [])[1];
+          return id
+            ? `
         <div class="insta-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
-            <a href="${url}" target="_blank" rel="noopener">Voir sur Instagram</a>
-          </blockquote>
+          <iframe src="https://www.instagram.com/reel/${id}/embed" allowfullscreen scrolling="no" frameborder="0" title="Vidéo Instagram"></iframe>
+          <p class="image-caption"><a href="${url}" target="_blank" rel="noopener">Voir sur Instagram ↗</a></p>
         </div>`
-        )
+            : "";
+        })
         .join("");
-
-    if (posts.length) {
-      const s = document.createElement("script");
-      s.src = "https://www.instagram.com/embed.js";
-      s.async = true;
-      s.onload = () => window.instgrm && window.instgrm.Embeds.process();
-      document.body.appendChild(s);
-    }
   });
 }
 

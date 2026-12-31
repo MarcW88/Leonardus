@@ -32,7 +32,7 @@ const WORKS = [
   { file: "images/works/real/earthsworld-19.jpeg", title: "Le serveur", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
 
   /* ---------- Portraits & commandes ---------- */
-  { file: "images/works/real/commande-1.jpeg", title: "Portrait sur mesure", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
+  { file: "images/works/real/commande-1.jpeg", wide: true, title: "Portrait sur mesure", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
   { file: "images/works/real/commande-2.jpeg", title: "L'homme et ses chiens", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
   { file: "images/works/real/commande-3.jpeg", title: "Le cow-boy", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
   { file: "images/works/real/commande-4.jpeg", title: "Le duo complice", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
@@ -43,7 +43,7 @@ const WORKS = [
   { file: "images/works/real/commande-9.jpeg", title: "Le joueur de rugby", series: "portraits", category: "sport", desc: "Portrait caricatural sur commande.", forSale: false },
   { file: "images/works/real/commande-10.jpeg", title: "Le patriarche", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
   { file: "images/works/real/commande-11.jpeg", title: "Le sourire espiègle", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-12.jpeg", title: "Un demi-siècle d'amour", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
+  { file: "images/works/real/commande-12.jpeg", wide: true, title: "Un demi-siècle d'amour", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
   { file: "images/works/real/commande-13.jpeg", title: "La dame en rose", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
 
   /* ---------- Croquis & études ---------- */
@@ -56,13 +56,13 @@ const WORKS = [
   { file: "images/works/real/croquis-hitchcock.jpeg", title: "Alfred Hitchcock", series: "croquis", category: "acteurs", desc: "Croquis d'Alfred Hitchcock.", forSale: false },
   { file: "images/works/real/croquis-kubrick.jpeg", title: "Stanley Kubrick", series: "croquis", category: "acteurs", desc: "Croquis de Stanley Kubrick.", forSale: false },
   { file: "images/works/real/croquis-sheldon.jpeg", title: "Sheldon Cooper", series: "croquis", category: "acteurs", desc: "Croquis de Sheldon Cooper (The Big Bang Theory).", forSale: false },
-  { file: "images/works/real/croquis-chabal.jpeg", title: "Sébastien Chabal", series: "croquis", category: "sport", desc: "Croquis de Sébastien Chabal.", forSale: false },
+  { file: "images/works/real/croquis-chabal.jpeg", wide: true, title: "Sébastien Chabal", series: "croquis", category: "sport", desc: "Croquis de Sébastien Chabal.", forSale: false },
   { file: "images/works/real/croquis-bill-gates.jpeg", title: "Bill Gates", series: "croquis", category: "divers", desc: "Croquis de Bill Gates.", forSale: false },
   { file: "images/works/real/croquis-tolkien.jpeg", title: "J. R. R. Tolkien", series: "croquis", category: "ecrivains", desc: "Croquis de J. R. R. Tolkien.", forSale: false },
   { file: "images/works/real/croquis-last-of-us.jpeg", title: "The Last of Us", series: "croquis", category: "divers", desc: "Croquis inspiré de The Last of Us.", forSale: false },
 
   /* ---------- Croquis Earthsworld (visibles dans Croquis ET Earthsworld) ---------- */
-  { file: "images/works/real/croquis-earthsworld.jpeg", title: "Étude Earthsworld", series: "croquis", also: ["earthsworld"], category: "divers", desc: "Croquis préparatoire de la série Earthsworld.", forSale: false },
+  { file: "images/works/real/croquis-earthsworld.jpeg", wide: true, title: "Étude Earthsworld", series: "croquis", also: ["earthsworld"], category: "divers", desc: "Croquis préparatoire de la série Earthsworld.", forSale: false },
   { file: "images/works/real/croquis-earthsworld-1.jpeg", title: "Étude Earthsworld n°1", series: "croquis", also: ["earthsworld"], category: "divers", desc: "Croquis préparatoire de la série Earthsworld.", forSale: false },
   { file: "images/works/real/croquis-earthsworld-2.jpeg", title: "Étude Earthsworld n°2", series: "croquis", also: ["earthsworld"], category: "divers", desc: "Croquis préparatoire de la série Earthsworld.", forSale: false },
   { file: "images/works/real/croquis-earthsworld-3.jpeg", title: "Étude Earthsworld n°3", series: "croquis", also: ["earthsworld"], category: "divers", desc: "Croquis préparatoire de la série Earthsworld.", forSale: false },
