@@ -174,6 +174,7 @@ function initMailtoForm(form) {
       "mailto:" + SITE_CONFIG.email +
       "?subject=" + encodeURIComponent("[Caric'Art] " + f.subject.value) +
       "&body=" + encodeURIComponent(body);
+    setTimeout(()=>{ location.href="merci.html"; },300);
   });
 }
 
@@ -236,5 +237,6 @@ function initOrderForm(form) {
       "mailto:" + SITE_CONFIG.email +
       "?subject=" + encodeURIComponent("[Caric'Art] Custom caricature request") +
       "&body=" + encodeURIComponent(body);
+    setTimeout(()=>{ location.href="merci.html"; },300);
   });
 }
