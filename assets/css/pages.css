@@ -375,3 +375,53 @@ section:has(> .seo-extra:empty) { display: none; }
 @media (max-width: 540px) {
   .work-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Articles du carnet ---------- */
+.article {
+  max-width: 860px;
+  margin-inline: auto;
+  padding: 60px var(--gutter) 80px;
+  font-size: 16.5px;
+  line-height: 1.85;
+}
+.article-head { margin-bottom: 40px; }
+.article h1 {
+  font-size: clamp(34px, 4vw, 56px);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.article-meta { font-size: 13px; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; margin-top: 18px; }
+.article h2 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  letter-spacing: -.025em;
+  margin: 52px 0 14px;
+}
+.article h3 { font-size: clamp(21px, 1.8vw, 27px); margin: 40px 0 12px; }
+.article p { margin: 0 0 1.15em; color: var(--ivory); }
+.article ul, .article ol { padding-left: 1.4em; margin-bottom: 1.15em; color: var(--muted); }
+.article a { color: var(--gold); border-bottom: 1px solid var(--line); }
+.article a:hover { border-bottom-color: var(--gold); }
+.article em { color: var(--ivory); }
+.article blockquote {
+  border-left: 2px solid var(--gold);
+  padding-left: 1.2em;
+  margin: 1.6em 0;
+  color: var(--muted);
+  font-style: italic;
+}
+.article figure { margin: 2.2em 0; }
+.article figure img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  padding: 8px;
+  background: #ffffff06;
+}
+.article figcaption { margin-top: 10px; color: var(--muted); font-size: 12.5px; text-align: center; }
+.article code { background: var(--panel); padding: 2px 6px; font-size: .9em; }
+.article pre { background: var(--panel); padding: 1em; overflow-x: auto; }
+.article pre code { background: none; padding: 0; }
+@media (max-width: 780px) { .article { padding: 40px 22px 60px; font-size: 15.5px; } }
