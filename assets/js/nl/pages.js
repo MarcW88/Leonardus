@@ -162,18 +162,14 @@ function initInstagramEmbeds() {
 }
 
 /* ---------- Formulaires : envoi via la fonction serverless ---------- */
-const MAIL_API = "https://caricart.vercel.app/api/send";
-
-function fileToB64(file) {
-  return new Promise((ok, ko) => {
-    const r = new FileReader();
-    r.onload = () => ok(String(r.result).split(",")[1]);
-    r.onerror = ko;
-    r.readAsDataURL(file);
-  });
-}
+const MAIL_API = "https://formsubmit.co/ajax/marc.williame@hotmail.com";
+const AUTOREPLY = "Bedankt voor uw aanvraag! Die is goed aangekomen — ik antwoord persoonlijk binnen 48 uur. — Marc Williame, Caric'Art · www.caricart.be";
 
 function sendForm(form, subject, redirect, extra, labels) {
+  const data = new FormData();
+  data.append("_subject", "[Caric'Art] " + subject);
+  data.append("_template", "table");
+  data.append("_captcha", "false");
   const fields = {};
   for (const el of form.elements) {
     if (!el.name || el.type === "file" || el.type === "submit" || el.type === "button") continue;
@@ -181,40 +177,28 @@ function sendForm(form, subject, redirect, extra, labels) {
       el.tagName === "SELECT" ? el.selectedOptions[0].text : el.value;
   }
   if (extra) fields["Estimation"] = extra;
+  Object.entries(fields).forEach(([k, v]) => data.append(k, v));
+  const fileInput = form.querySelector('input[type="file"]');
+  if (fileInput && fileInput.files.length) {
+    [...fileInput.files].slice(0, 8).forEach((f) =>
+      data.append((labels && labels.photos) || "Photos", f, f.name));
+  }
+  if (form.email && form.email.value) {
+    data.append("_replyto", form.email.value);
+  }
+  data.append("_autoresponse", AUTOREPLY);
   const btn = form.querySelector('button[type="submit"]');
   if (btn) btn.disabled = true;
-  const fileInput = form.querySelector('input[type="file"]');
-  (async () => {
-    const atts = [];
-    if (fileInput && fileInput.files.length) {
-      let total = 0, skipped = 0;
-      for (const f of [...fileInput.files].slice(0, 6)) {
-        total += f.size;
-        if (total > 3500000) { skipped++; continue; }
-        atts.push({ name: f.name, b64: await fileToB64(f) });
-      }
-      fields[(labels && labels.photos) || "Photos"] =
-        atts.length + " foto('s) bijgevoegd bij dit bericht" + (skipped ? " — foto('s) bijgevoegd — de rest eventueel per e-mail" : "");
-    }
-    const r = await fetch(MAIL_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        subject: "[Caric'Art] " + subject,
-        lang: document.documentElement.lang,
-        fields, attachments: atts,
-      }),
+  fetch(MAIL_API, { method: "POST", body: data })
+    .then((r) => { if (r.ok) location.href = redirect; else throw 0; })
+    .catch(() => {
+      const body = Object.entries(fields).map(([k, v]) => k + " : " + v).join("\n");
+      const a = document.createElement("a");
+      a.href = "mailto:marc.williame@hotmail.com" + "?subject=" +
+        encodeURIComponent("[Caric'Art] " + subject) + "&body=" + encodeURIComponent(body);
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => { location.href = redirect; }, 250);
     });
-    if (!r.ok) throw 0;
-    location.href = redirect;
-  })().catch(() => {
-    const body = Object.entries(fields).map(([k, v]) => k + " : " + v).join("\n");
-    const a = document.createElement("a");
-    a.href = "mailto:marc.williame@hotmail.com" + "?subject=" +
-      encodeURIComponent("[Caric'Art] " + subject) + "&body=" + encodeURIComponent(body);
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => { location.href = redirect; }, 250);
-  });
 }
 
 /* ---------- Formulaire contact ---------- */
