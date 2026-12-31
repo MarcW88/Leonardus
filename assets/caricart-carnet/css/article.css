@@ -105,3 +105,5 @@
 .nav .lang-list a:hover{color:var(--gold)}
 
 @media(max-width:780px){.nav .lang-menu{padding:10px 0}.nav .lang-list{position:static;border:0;border-top:1px solid var(--line)}}
+
+.nav .btn:hover{color:#1b130d}
