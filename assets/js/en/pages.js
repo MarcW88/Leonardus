@@ -165,15 +165,35 @@ function initInstagramEmbeds() {
 function initMailtoForm(form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target;
-    const body =
-      `Name : ${f.elements['name'].value}\n` +
-      `E-mail : ${f.email.value}\n\n` +
-      f.message.value;
-    const a=document.createElement("a");a.href="mailto:" + SITE_CONFIG.email +
-      "?subject=" + encodeURIComponent("[Caric'Art] " + f.subject.value) +
-      "&body=" + encodeURIComponent(body);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>{location.href="merci.html";},250);
+    sendForm(e.target, "[Caric'Art] Custom caricature request", "merci.html",
+      "Estimation : " + estimate() + " EUR");
   });
+}
+
+/* ---------- Envoi via FormSubmit, mailto en secours ---------- */
+function sendForm(form, subject, redirect, extra) {
+  const data = new FormData(form);
+  data.append("_subject", subject);
+  data.append("_template", "table");
+  data.append("_captcha", "false");
+  if (extra) data.append("Estimation", extra);
+  const btn = form.querySelector('button[type="submit"]');
+  if (btn) btn.disabled = true;
+  fetch("https://formsubmit.co/ajax/contact@caricart.be", { method: "POST", body: data })
+    .then((r) => { if (r.ok) location.href = redirect; else throw 0; })
+    .catch(() => {
+      const f = form;
+      const body =
+        "Nom : " + f.elements["name"].value + "\n" +
+        "E-mail : " + f.email.value + "\n\n" +
+        (extra ? extra + "\n\n" : "") +
+        f.message.value;
+      const a = document.createElement("a");
+      a.href = "mailto:" + SITE_CONFIG.email + "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => { location.href = redirect; }, 250);
+    });
 }
 
 /* ---------- Formulaire de commande + estimation ---------- */
