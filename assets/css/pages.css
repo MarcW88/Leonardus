@@ -220,6 +220,21 @@
 .cta-band h2 { font-size: clamp(28px, 3vw, 44px); }
 .cta-band p { max-width: 560px; margin: 14px auto 26px; font-size: 15px; }
 
+/* ---------- Vidéos Instagram ---------- */
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.insta-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 14px;
+}
+.insta-card .instagram-media { margin: 0 !important; }
+.insta-card video { width: 100%; height: auto; display: block; background: #000; }
+
 /* ---------- Utilitaires ---------- */
 .text-center { text-align: center; }
 .mt-16 { margin-top: 16px; }

@@ -9,6 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const gallery = document.querySelector("[data-gallery]");
   if (gallery) initGallery(gallery);
 
+  initInstagramEmbeds();
+
   const form = document.getElementById("contact-form-mail");
   if (form) initMailtoForm(form);
 });
@@ -37,19 +39,21 @@ function initGallery(container) {
   let items = WORKS;
   if (mode === "forsale") {
     items = items.filter((w) => w.forSale);
+  } else if (mode in SERIES) {
+    items = items.filter((w) => w.series === mode);
   } else if (mode !== "all") {
     items = items.filter((w) => w.category === mode);
   }
 
   const filterBar = document.querySelector("[data-filters]");
   if (filterBar && mode === "all") {
-    const cats = [...new Set(items.map((w) => w.category))];
+    const seriesList = [...new Set(items.map((w) => w.series))];
     filterBar.innerHTML =
       `<button class="filter-btn active" data-cat="all">Tout voir</button>` +
-      cats
+      seriesList
         .map(
-          (c) =>
-            `<button class="filter-btn" data-cat="${c}">${CATEGORIES[c] || c}</button>`
+          (s) =>
+            `<button class="filter-btn" data-cat="${s}">${SERIES[s] || s}</button>`
         )
         .join("");
 
@@ -61,7 +65,7 @@ function initGallery(container) {
         .forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const cat = btn.dataset.cat;
-      const shown = cat === "all" ? items : items.filter((w) => w.category === cat);
+      const shown = cat === "all" ? items : items.filter((w) => w.series === cat);
       renderWorks(container, shown);
     });
   }
@@ -92,6 +96,57 @@ function renderWorks(container, items) {
       </article>`
     )
     .join("");
+}
+
+/* ---------- Vidéos (Instagram + locales) ---------- */
+/* Se règle dans assets/js/config.js (SITE_CONFIG.videos).
+   Aucun popup : embeds officiels Instagram et <video> HTML5. */
+function initInstagramEmbeds() {
+  document.querySelectorAll("[data-videos]").forEach((grid) => {
+    const key = grid.dataset.videos;
+    const v = (SITE_CONFIG.videos && SITE_CONFIG.videos[key]) || {};
+    const posts = (v.instagram || []).filter(Boolean);
+    const locals = (v.local || []).filter(Boolean);
+
+    if (!posts.length && !locals.length) {
+      grid.innerHTML =
+        `<div class="photo-space" style="grid-column:1/-1">
+           <strong>Vidéos à venir</strong>
+           <p>Les vidéos de l'atelier et des expositions seront intégrées ici.</p>
+           <a class="textlink" href="${SITE_CONFIG.instagram}" target="_blank" rel="noopener">Voir @caricart sur Instagram ↗</a>
+         </div>`;
+      return;
+    }
+
+    grid.innerHTML =
+      locals
+        .map(
+          (v) => `
+        <div class="insta-card">
+          <video src="${v.file}" controls playsinline preload="metadata"></video>
+          ${v.title ? `<p class="image-caption">${v.title}</p>` : ""}
+        </div>`
+        )
+        .join("") +
+      posts
+        .map(
+          (url) => `
+        <div class="insta-card">
+          <blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
+            <a href="${url}" target="_blank" rel="noopener">Voir sur Instagram</a>
+          </blockquote>
+        </div>`
+        )
+        .join("");
+
+    if (posts.length) {
+      const s = document.createElement("script");
+      s.src = "https://www.instagram.com/embed.js";
+      s.async = true;
+      s.onload = () => window.instgrm && window.instgrm.Embeds.process();
+      document.body.appendChild(s);
+    }
+  });
 }
 
 /* ---------- Formulaire contact (mailto, site statique) ---------- */
