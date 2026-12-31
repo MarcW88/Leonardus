@@ -170,11 +170,14 @@ function initMailtoForm(form) {
 }
 
 /* ---------- Envoi via FormSubmit, mailto en secours ---------- */
-function sendForm(form, subject, redirect, extra) {
+function sendForm(form, subject, redirect, extra, mutate) {
   const data = new FormData(form);
+  if (mutate) mutate(data, form);
   data.append("_subject", subject);
   data.append("_template", "table");
   data.append("_captcha", "false");
+  data.append("_replyto", form.email.value);
+  data.append("_autoresponse", "Merci pour votre demande ! Je l ai bien recue et je vous reponds personnellement sous 48 h. — Marc Williame, Caric'Art · www.caricart.be");
   if (extra) data.append("Estimation", extra);
   const btn = form.querySelector('button[type="submit"]');
   if (btn) btn.disabled = true;
@@ -233,9 +236,20 @@ function initOrderForm(form) {
     });
   }
 
-  form.addEventListener("submit", (e) => {
+form.addEventListener("submit", (e) => {
     e.preventDefault();
     sendForm(e.target, "[Caric'Art] Demande de caricature personnalisée", "merci.html",
-      "Estimation : " + estimate() + " EUR");
+      "Estimation : " + estimate() + " EUR", (data, f) => {
+        const lab = {"personnes":"Nombre de personnes","style":"Style","format":"Format","taille":"Taille","message":"Votre projet","photos":"Photos jointes","name":"Nom","email":"E-mail","adresse":"Adresse","ville":"Ville"};
+        ["personnes","style","format","taille"].forEach((k) => {
+          data.delete(k); data.append(lab[k], f[k].selectedOptions[0].text);
+        });
+        const files = data.getAll("photos").filter((x) => x && x.size);
+        data.delete("photos");
+        files.forEach((file) => data.append(lab.photos, file, file.name));
+        ["message","name","email","adresse","ville"].forEach((k) => {
+          const v = data.get(k); data.delete(k); if (v) data.append(lab[k], v);
+        });
+      });
   });
 }
