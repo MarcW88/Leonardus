@@ -170,11 +170,9 @@ function initMailtoForm(form) {
       `Naam : ${f.elements['name'].value}\n` +
       `E-mail : ${f.email.value}\n\n` +
       f.message.value;
-    location.href =
-      "mailto:" + SITE_CONFIG.email +
+    const a=document.createElement("a");a.href="mailto:" + SITE_CONFIG.email +
       "?subject=" + encodeURIComponent("[Caric'Art] " + f.subject.value) +
-      "&body=" + encodeURIComponent(body);
-    setTimeout(()=>{ location.href="merci.html"; },300);
+      "&body=" + encodeURIComponent(body);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>{location.href="merci.html";},250);
   });
 }
 
@@ -233,10 +231,8 @@ function initOrderForm(form) {
       `E-mail : ${f.email.value}\n` +
       `Adres : ${f.adresse.value}\n` +
       `Gemeente : ${f.ville.value}\n`;
-    location.href =
-      "mailto:" + SITE_CONFIG.email +
+    const a=document.createElement("a");a.href="mailto:" + SITE_CONFIG.email +
       "?subject=" + encodeURIComponent("[Caric'Art] Aanvraag gepersonaliseerde karikatuur") +
-      "&body=" + encodeURIComponent(body);
-    setTimeout(()=>{ location.href="merci.html"; },300);
+      "&body=" + encodeURIComponent(body);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>{location.href="merci.html";},250);
   });
 }
