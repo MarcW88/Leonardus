@@ -28,13 +28,16 @@ const SITE_CONFIG = {
   // Instagram ("https://www.instagram.com/reel/CXXXXXXXXXX/")
   // et/ou les vidéos locales placées dans assets/videos/.
   videos: {
-    earthsworld: { instagram: [], local: [
-      { file: "assets/videos/reel-earthsworld.mp4", title: "Un dessin Earthsworld — du trait à l'encre" }] },
-    expositions: { instagram: [], local: [
+    personnalites: { instagram: [], local: [
+      { file: "assets/videos/video-personnalites.mp4", title: "Une personnalité sous le crayon" }] },
+    earthsworld:   { instagram: [], local: [
+      { file: "assets/videos/video-earthsworld.mp4", title: "Un dessin Earthsworld — du trait à l'encre" }] },
+    expositions:   { instagram: [], local: [
       { file: "assets/videos/reel-expo.mp4", title: "La première exposition Caric'Art — retour en images" }] },
-    croquis:     { instagram: [], local: [
-      { file: "assets/videos/reel-elvis.mp4", title: "Work in progress — Elvis sous le crayon" },
-      { file: "assets/videos/timelapse-atelier.mp4", title: "De l'esquisse à la couleur" }] },
+    croquis:       { instagram: [], local: [
+      { file: "assets/videos/video-personnalites.mp4", title: "De l'esquisse à la caricature" }] },
+    commandes:     { instagram: [], local: [
+      { file: "assets/videos/video-commande.mp4", title: "Une commande, du premier trait à l'œuvre finale" }] },
   },
 
   // --- Boutique ---

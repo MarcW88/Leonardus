@@ -1,0 +1,306 @@
+/*
+ * Caric'Art — correctif ciblé des sections #croquis et #temoignages
+ * Maquette « Montages artistiques » validée. Charger APRES assets/css/home.css.
+ * Les styles sont limités à ces deux identifiants. Aucun JS nécessaire.
+ */
+:is(#croquis,#temoignages) {
+  --ca-line: #5c4531;
+  --ca-gold: #dc9a62;
+  --ca-ivory: #efe1ca;
+  --ca-muted: #bcad9d;
+  --ca-gutter: clamp(22px,6.1vw,105px);
+  --ca-max: 1630px;
+  padding: 68px 0;
+  border-top: 1px solid var(--ca-line);
+  font: 16px/1.65 Inter,Arial,sans-serif;
+  font-synthesis: none;
+  color: var(--ca-ivory);
+}
+:is(#croquis,#temoignages), :is(#croquis,#temoignages) * {
+  box-sizing: border-box;
+}
+:is(#croquis,#temoignages) :is(h2,p,figure,blockquote) { margin: 0; }
+:is(#croquis,#temoignages) h2 {
+  font: 400 clamp(32px,3.4vw,52px)/1.13 Playfair,Georgia,serif;
+  letter-spacing: -.032em;
+}
+:is(#croquis,#temoignages) .wrap {
+  width: min(calc(100% - 2*var(--ca-gutter)),var(--ca-max));
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+}
+:is(#croquis,#temoignages) .media {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  justify-self: stretch;
+}
+:is(#croquis,#temoignages) .media .image-area {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  background: transparent;
+}
+:is(#croquis,#temoignages) .media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
+:is(#croquis,#temoignages) .image-caption {
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* 1. CROQUIS — le papier d'atelier, deux feuilles libres superposées */
+#croquis { background: #e5d8c1; color: #2c231c; }
+#croquis .wrap {
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  gap: clamp(35px,4.2vw,72px);
+  align-items: center;
+}
+#croquis .label.kicker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #85502d;
+  font-weight: 600;
+}
+#croquis .kicker::before {
+  content: "";
+  height: 1px;
+  width: 42px;
+  background: #a5734d;
+}
+#croquis .copy p:not(.label) {
+  margin: 20px 0 25px;
+  max-width: 470px;
+  color: #5d4c40;
+}
+#croquis .textlink {
+  display: inline-flex;
+  color: #85502d;
+  font-size: 14px;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  border-bottom: 1px solid #ac8b6a;
+  padding: 0 0 4px;
+}
+#croquis .media-link.montage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.36;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 0;
+  overflow: visible;
+  isolation: isolate;
+  text-decoration: none;
+}
+#croquis .montage figure {
+  position: absolute;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  background: #f6efdf;
+  padding: 10px 10px 8px;
+  border: 1px solid #c7b397;
+  box-shadow: 0 12px 24px #59422725,0 2px 6px #59422720;
+}
+#croquis .montage figure:first-child {
+  width: 40%;
+  left: 3%;
+  top: 16%;
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+#croquis .montage figure:nth-child(2) {
+  width: 52%;
+  left: 39.7%;
+  top: 1.5%;
+  transform: rotate(2.4deg);
+  z-index: 2;
+  background: #f8f2e7;
+  padding: 11px 11px 9px;
+  box-shadow: 0 18px 30px #59422730,0 2px 6px #59422725;
+}
+#croquis .montage figcaption {
+  display: block;
+  text-align: left;
+  margin: 8px 0 0 2px;
+  font-size: 11px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #785b46;
+}
+#croquis .image-caption {
+  margin: 15px 0 0;
+  color: #6b533d;
+}
+#croquis a:focus-visible {
+  outline: 2px solid #85502d;
+  outline-offset: 6px;
+}
+
+/* 2. TEMOIGNAGES — deux images droites décalées, avis à droite */
+#temoignages { background: #1b1510; }
+#temoignages .section-head {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0 0 38px;
+}
+#temoignages .section-head::after {
+  content: "";
+  display: block;
+  flex: 1;
+  height: 1px;
+  background: var(--ca-line);
+  order: 1;
+}
+#temoignages .section-head h2 { flex: none; }
+#temoignages .section-head p {
+  display: block;
+  order: 2;
+  color: var(--ca-muted);
+  max-width: 300px;
+  font-size: 14px;
+}
+#temoignages .testimonials-wrap {
+  display: block;
+  width: 100%;
+  grid-template-columns: none;
+  gap: 0;
+}
+#temoignages .testimonial {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  gap: clamp(42px,5.2vw,85px);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+#temoignages .media { position: relative; }
+#temoignages .photo-montage {
+  position: relative;
+  aspect-ratio: 1.26;
+  isolation: isolate;
+  overflow: visible;
+  background: radial-gradient(ellipse at 50% 50%,#34281f 0%,#201912 55%,transparent 78%);
+}
+#temoignages .photo-montage figure {
+  position: absolute;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  background: #282018;
+  border: 1px solid #755b41;
+}
+#temoignages .photo-montage figure:first-child {
+  width: 45%;
+  left: 1%;
+  top: 14%;
+  z-index: 2;
+  box-shadow: 7px 12px 25px #070503a6;
+}
+#temoignages .photo-montage figure:nth-child(2) {
+  width: 54%;
+  right: 5%;
+  top: 0;
+  z-index: 1;
+  background: #dbccb5;
+  padding: 8px;
+  box-shadow: 0 8px 24px #07050369;
+}
+#temoignages .image-caption {
+  margin: 14px 0 0;
+  color: var(--ca-muted);
+}
+#temoignages .quote-real {
+  border: 0;
+  border-left: 1px solid #78583b;
+  padding: 6px 0 8px clamp(25px,3vw,48px);
+  margin: 0;
+  min-width: 0;
+}
+#temoignages .stars {
+  font-size: 20px;
+  letter-spacing: .19em;
+  margin: 0 0 20px;
+  color: var(--ca-gold);
+}
+#temoignages .quote-real p {
+  font-size: clamp(15px,1.25vw,18px);
+  line-height: 1.78;
+  color: var(--ca-ivory);
+}
+#temoignages .quote-real footer {
+  color: var(--ca-gold);
+  font-size: 13px;
+  margin: 22px 0 0;
+}
+
+/* Responsive — conserver les deux montages, empiler texte et montage. */
+@media (min-width:1650px) {
+  #croquis .wrap {grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);}
+}
+@media (max-width:1024px) {
+  #temoignages .section-head h2 { flex: 1; }
+  #temoignages .section-head::after { display: none; }
+  #croquis .montage figure, #temoignages .photo-montage figure { padding: 7px; }
+  #temoignages .testimonial { gap: 28px; }
+  #temoignages .quote-real { padding-left: 22px; }
+}
+@media (max-width:780px) {
+  :is(#croquis,#temoignages) { --ca-gutter: 22px; padding: 42px 0; }
+  #croquis .wrap, #temoignages .testimonial {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  #croquis .copy p:not(.label) { margin: 15px 0 20px; }
+  #temoignages .section-head { display: block; margin-bottom: 25px; }
+  #temoignages .section-head p { margin-top: 12px; }
+  #croquis .montage figure, #croquis .montage figure:nth-child(2) {
+    padding: 6px 6px 5px;
+  }
+  #croquis .montage figcaption {
+    font-size: 10px;
+    letter-spacing: .08em;
+    margin-top: 5px;
+  }
+  #temoignages .photo-montage figure, #temoignages .photo-montage figure:nth-child(2) {
+    padding: 5px;
+  }
+  #temoignages .quote-real {
+    border-left: 0;
+    border-top: 1px solid var(--ca-line);
+    padding: 22px 0 0;
+  }
+}
+@media (max-width:400px) {
+  #croquis .media-link.montage { aspect-ratio: 1.25; } /* Ratio mobile, plus de place sous les cartes. */
+  #temoignages .photo-montage { aspect-ratio: 1.20; }
+}
