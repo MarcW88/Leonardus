@@ -162,14 +162,14 @@ function initInstagramEmbeds() {
 }
 
 /* ---------- Formulaires : envoi via la fonction serverless ---------- */
-const MAIL_API = "https://formsubmit.co/ajax/marc.williame@hotmail.com";
-const AUTOREPLY = "Bedankt voor uw aanvraag! Die is goed aangekomen — ik antwoord persoonlijk binnen 48 uur. — Marc Williame, Caric'Art · www.caricart.be";
+const MAIL_API = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = "VOTRE_CLE";
 
 function sendForm(form, subject, redirect, extra, labels) {
   const data = new FormData();
-  data.append("_subject", "[Caric'Art] " + subject);
-  data.append("_template", "table");
-  data.append("_captcha", "false");
+  data.append("access_key", WEB3FORMS_KEY);
+  data.append("subject", "[Caric'Art] " + subject);
+  data.append("from_name", "Site caricart.be");
   const fields = {};
   for (const el of form.elements) {
     if (!el.name || el.type === "file" || el.type === "submit" || el.type === "button") continue;
@@ -180,17 +180,18 @@ function sendForm(form, subject, redirect, extra, labels) {
   Object.entries(fields).forEach(([k, v]) => data.append(k, v));
   const fileInput = form.querySelector('input[type="file"]');
   if (fileInput && fileInput.files.length) {
-    [...fileInput.files].slice(0, 8).forEach((f) =>
-      data.append((labels && labels.photos) || "Photos", f, f.name));
+    data.append((labels && labels.photos) || "Photos",
+      fileInput.files.length + " photo(s) — noms : " +
+      [...fileInput.files].map((f) => f.name).join(", "));
   }
   if (form.email && form.email.value) {
-    data.append("_replyto", form.email.value);
+    data.append("replyto", form.email.value);
   }
-  data.append("_autoresponse", AUTOREPLY);
   const btn = form.querySelector('button[type="submit"]');
   if (btn) btn.disabled = true;
   fetch(MAIL_API, { method: "POST", body: data })
-    .then((r) => { if (r.ok) location.href = redirect; else throw 0; })
+    .then((r) => r.json())
+    .then((j) => { if (j.success) location.href = redirect; else throw 0; })
     .catch(() => {
       const body = Object.entries(fields).map(([k, v]) => k + " : " + v).join("\n");
       const a = document.createElement("a");
