@@ -50,3 +50,7 @@
 .expo-video video{width:auto;max-width:100%;height:auto;max-height:520px;display:block;background:#000;position:relative;z-index:1}
 .expo-video::before{content:"";position:absolute;top:7%;bottom:-5%;left:-9%;width:78%;background:rgba(220,154,98,.07);border:1px solid rgba(220,154,98,.28);transform:rotate(-2.5deg);z-index:-1}
 .expo-video::after{content:"";position:absolute;top:-4%;bottom:12%;left:-16%;width:34%;background:rgba(220,154,98,.05);border:1px solid rgba(220,154,98,.16);transform:rotate(-4deg);z-index:-2}
+
+/* Plus de grand encadre autour de la video expo */
+.expo-space{border:0;padding:0;min-height:0}
+.expo-space .photo-space{display:none}
