@@ -167,7 +167,7 @@ function initMailtoForm(form) {
     e.preventDefault();
     const f = e.target;
     const body =
-      `Nom : ${f.name.value}\n` +
+      `Nom : ${f.elements['name'].value}\n` +
       `E-mail : ${f.email.value}\n\n` +
       f.message.value;
     location.href =
@@ -229,7 +229,7 @@ function initOrderForm(form) {
       `Photos jointes : ${f.photos && f.photos.files.length ? [...f.photos.files].map((x) => x.name).join(", ") : "à joindre à l'e-mail"}\n\n` +
       `Projet : ${f.message.value}\n\n` +
       "=== COORDONNÉES ===\n" +
-      `Nom : ${f.name.value}\n` +
+      `Nom : ${f.elements['name'].value}\n` +
       `E-mail : ${f.email.value}\n` +
       `Adresse : ${f.adresse.value}\n` +
       `Ville : ${f.ville.value}\n`;
