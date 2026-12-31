@@ -1,0 +1,32 @@
+/*
+ * Variantes pour les prochains articles ; ne modifient pas l'exemple validé.
+ * Charger ce fichier uniquement dans les pages du Carnet qui utilisent une variante.
+ */
+.hero-without-cover .hero-grid {grid-template-columns: minmax(0, 900px);justify-content:start;min-height:0;padding-block:clamp(52px,7vw,100px);}
+.hero-without-cover .hero-copy {max-width:900px}
+.hero-without-cover .hero-copy h1 {max-width:900px;text-wrap:pretty}
+.hero-without-cover .hero-intro {max-width:760px}
+.reading-grid.reading-without-aside {grid-template-columns:minmax(0,760px)}
+/* Pour une couverture à l'horizontale : ne jamais étirer ou recadrer le fichier. */
+.cover.cover-landscape {max-width:100%;width:100%}
+.cover.cover-landscape .cover-visual img {width:100%;height:auto;max-height:620px;object-fit:contain}
+/* Sur une œuvre au fond volontairement blanc ou de couleur unie, conserver le fond original. */
+.cover.cover-original .cover-visual {mask-image:none;-webkit-mask-image:none}
+.prose .in-article-figure {margin:30px 0}
+.prose .in-article-figure img {width:100%;height:auto;object-fit:contain;border:1px solid #b69a7a}
+.prose .in-article-figure figcaption {font-size:13px;line-height:1.55;color:#6b5340;margin-top:8px}
+.prose ul,.prose ol {padding-left:1.35em;margin:19px 0}
+.prose li+li {margin-top:8px}
+@media(max-width:780px){
+.hero-without-cover .hero-grid {padding-block:38px 35px}
+.hero-without-cover .hero-copy .byline {margin-bottom:20px}
+.hero-without-cover .hero-intro {margin:0}
+.cover.cover-landscape {width:100%}
+.cover.cover-landscape .cover-visual img {max-height:none}
+}
+
+/* Variantes Caric'Art : paire de portraits et note de credit en fin d'article. */
+.figure-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 0}
+.figure-pair .in-article-figure{margin:0}
+.prose .credit-note{font-size:14px;color:#6b5340}
+@media(max-width:540px){.figure-pair{grid-template-columns:1fr}}
