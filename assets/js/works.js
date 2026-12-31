@@ -32,19 +32,19 @@ const WORKS = [
   { file: "images/works/real/earthsworld-19.jpeg", title: "Le serveur", series: "earthsworld", category: "divers", desc: "Caricature de la série Earthsworld.", forSale: false },
 
   /* ---------- Portraits & commandes ---------- */
-  { file: "images/works/real/commande-1.jpeg", wide: true, title: "Portrait sur mesure", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-2.jpeg", title: "L'homme et ses chiens", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-3.jpeg", title: "Le cow-boy", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-4.jpeg", title: "Le duo complice", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-5.jpeg", title: "Le collectionneur", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-6.jpeg", title: "Le sourire aux lunettes", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-7.jpeg", title: "Le gentleman en bleu", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-8.jpeg", title: "Le sportif", series: "portraits", category: "sport", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-9.jpeg", title: "Le joueur de rugby", series: "portraits", category: "sport", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-10.jpeg", title: "Le patriarche", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-11.jpeg", title: "Le sourire espiègle", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-12.jpeg", wide: true, title: "Un demi-siècle d'amour", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
-  { file: "images/works/real/commande-13.jpeg", title: "La dame en rose", series: "portraits", category: "portraits", desc: "Portrait caricatural sur commande.", forSale: false },
+  { file: "images/works/real/commande-1.jpeg", wide: true, title: "Commande n°1", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-2.jpeg", title: "Commande n°2", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-3.jpeg", title: "Commande n°3", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-4.jpeg", title: "Commande n°4", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-5.jpeg", title: "Commande n°5", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-6.jpeg", title: "Commande n°6", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-7.jpeg", title: "Commande n°7", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-8.jpeg", title: "Commande n°8", series: "portraits", category: "sport", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-9.jpeg", title: "Commande n°9", series: "portraits", category: "sport", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-10.jpeg", title: "Commande n°10", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-11.jpeg", title: "Commande n°11", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-12.jpeg", wide: true, title: "Commande n°12", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
+  { file: "images/works/real/commande-13.jpeg", title: "Commande n°13", series: "portraits", category: "portraits", desc: "Caricature personnalisée sur commande.", forSale: false },
 
   /* ---------- Croquis & études ---------- */
   { file: "images/works/real/croquis-beethoven.jpeg", title: "Ludwig van Beethoven", series: "croquis", category: "musique", desc: "Croquis de Beethoven.", forSale: false },
@@ -74,12 +74,12 @@ const WORKS = [
 const SERIES = {
   earthsworld: "Earthsworld",
   celebrite: "Célébrités",
-  portraits: "Portraits & commandes",
+  portraits: "Caricatures personnalisées",
   croquis: "Croquis & études",
 };
 
 const CATEGORIES = {
-  portraits: "Portraits & commandes",
+  portraits: "Caricatures personnalisées",
   croquis: "Croquis & études",
   acteurs: "Acteurs & cinéma",
   musique: "Chanteurs & musiciens",
