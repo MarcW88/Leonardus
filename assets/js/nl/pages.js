@@ -161,41 +161,68 @@ function initInstagramEmbeds() {
   });
 }
 
-/* ---------- Formulaire contact (mailto, site statique) ---------- */
-function initMailtoForm(form) {
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    sendForm(e.target, "[Caric'Art] " + e.target.subject.value, "merci.html");
+/* ---------- Formulaires : envoi via la fonction serverless ---------- */
+const MAIL_API = "https://caricart.vercel.app/api/send";
+
+function fileToB64(file) {
+  return new Promise((ok, ko) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1]);
+    r.onerror = ko;
+    r.readAsDataURL(file);
   });
 }
 
-/* ---------- Envoi via FormSubmit, mailto en secours ---------- */
-function sendForm(form, subject, redirect, extra, mutate) {
-  const data = new FormData(form);
-  if (mutate) mutate(data, form);
-  data.append("_subject", subject);
-  data.append("_template", "table");
-  data.append("_captcha", "false");
-  data.append("_replyto", form.email.value);
-  data.append("_autoresponse", "Bedankt voor uw aanvraag! Die is goed aangekomen — ik antwoord persoonlijk binnen 48 uur. — Marc Williame, Caric'Art · www.caricart.be");
-  if (extra) data.append("Estimation", extra);
+function sendForm(form, subject, redirect, extra, labels) {
+  const fields = {};
+  for (const el of form.elements) {
+    if (!el.name || el.type === "file" || el.type === "submit" || el.type === "button") continue;
+    fields[(labels && labels[el.name]) || el.name] =
+      el.tagName === "SELECT" ? el.selectedOptions[0].text : el.value;
+  }
+  if (extra) fields["Estimation"] = extra;
   const btn = form.querySelector('button[type="submit"]');
   if (btn) btn.disabled = true;
-  fetch("https://formsubmit.co/ajax/marc.williame@hotmail.com", { method: "POST", body: data })
-    .then((r) => { if (r.ok) location.href = redirect; else throw 0; })
-    .catch(() => {
-      const f = form;
-      const body =
-        "Nom : " + f.elements["name"].value + "\n" +
-        "E-mail : " + f.email.value + "\n\n" +
-        (extra ? extra + "\n\n" : "") +
-        f.message.value;
-      const a = document.createElement("a");
-      a.href = "mailto:marc.williame@hotmail.com" + "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => { location.href = redirect; }, 250);
+  const fileInput = form.querySelector('input[type="file"]');
+  (async () => {
+    const atts = [];
+    if (fileInput && fileInput.files.length) {
+      let total = 0, skipped = 0;
+      for (const f of [...fileInput.files].slice(0, 6)) {
+        total += f.size;
+        if (total > 3500000) { skipped++; continue; }
+        atts.push({ name: f.name, b64: await fileToB64(f) });
+      }
+      fields[(labels && labels.photos) || "Photos"] =
+        atts.length + " foto('s) bijgevoegd bij dit bericht" + (skipped ? " — foto('s) bijgevoegd — de rest eventueel per e-mail" : "");
+    }
+    const r = await fetch(MAIL_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        subject: "[Caric'Art] " + subject,
+        lang: document.documentElement.lang,
+        fields, attachments: atts,
+      }),
     });
+    if (!r.ok) throw 0;
+    location.href = redirect;
+  })().catch(() => {
+    const body = Object.entries(fields).map(([k, v]) => k + " : " + v).join("\n");
+    const a = document.createElement("a");
+    a.href = "mailto:marc.williame@hotmail.com" + "?subject=" +
+      encodeURIComponent("[Caric'Art] " + subject) + "&body=" + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => { location.href = redirect; }, 250);
+  });
+}
+
+/* ---------- Formulaire contact ---------- */
+function initMailtoForm(form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendForm(e.target, e.target.subject.value, "merci.html", null, {"name":"Naam","email":"E-mail","subject":"Uw aanvraag","message":"Uw bericht","personnes":"Aantal personen","style":"Stijl","format":"Formaat","taille":"Grootte","adresse":"Adres","ville":"Gemeente","photos":"Foto's"});
+  });
 }
 
 /* ---------- Formulaire de commande + estimation ---------- */
@@ -208,12 +235,8 @@ function initOrderForm(form) {
     const p = parseInt(form.personnes.value, 10) || 1;
     let price = PRIX_BASE + PRIX_PERSONNE * (p - 1);
     if (form.style.value === "couleur") price += PRIX_COULEUR;
-    price += parseInt(
-      form.format.selectedOptions[0].dataset.price || 0, 10
-    );
-    price += parseInt(
-      form.taille.selectedOptions[0].dataset.price || 0, 10
-    );
+    price += parseInt(form.format.selectedOptions[0].dataset.price || 0, 10);
+    price += parseInt(form.taille.selectedOptions[0].dataset.price || 0, 10);
     devis.textContent = price + " €";
     return price;
   }
@@ -221,7 +244,6 @@ function initOrderForm(form) {
   form.addEventListener("change", estimate);
   estimate();
 
-  // Aperçu des photos sélectionnées
   const fileInput = form.querySelector('input[type="file"]');
   const preview = document.getElementById("photo-preview");
   if (fileInput && preview) {
@@ -236,20 +258,9 @@ function initOrderForm(form) {
     });
   }
 
-form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    sendForm(e.target, "[Caric'Art] Karikatuur op bestelling", "merci.html",
-      "Estimation : " + estimate() + " EUR", (data, f) => {
-        const lab = {"personnes":"Aantal personen","style":"Stijl","format":"Formaat","taille":"Grootte","message":"Uw project","photos":"Bijgevoegde foto's","name":"Naam","email":"E-mail","adresse":"Adres","ville":"Gemeente"};
-        ["personnes","style","format","taille"].forEach((k) => {
-          data.delete(k); data.append(lab[k], f[k].selectedOptions[0].text);
-        });
-        const files = data.getAll("photos").filter((x) => x && x.size);
-        data.delete("photos");
-        files.forEach((file) => data.append(lab.photos, file, file.name));
-        ["message","name","email","adresse","ville"].forEach((k) => {
-          const v = data.get(k); data.delete(k); if (v) data.append(lab[k], v);
-        });
-      });
+    sendForm(e.target, "Karikatuur op bestelling", "merci.html",
+      estimate() + " EUR", {"name":"Naam","email":"E-mail","subject":"Uw aanvraag","message":"Uw bericht","personnes":"Aantal personen","style":"Stijl","format":"Formaat","taille":"Grootte","adresse":"Adres","ville":"Gemeente","photos":"Foto's"});
   });
 }
