@@ -33,7 +33,7 @@ const SITE_CONFIG = {
     earthsworld:   { instagram: [], local: [
       { file: "assets/videos/video-earthsworld.mp4", title: "Un dessin Earthsworld — du trait à l'encre" }] },
     expositions:   { instagram: [], local: [
-      { file: "assets/videos/reel-expo.mp4", title: "La première exposition Caric'Art — retour en images" }] },
+      { file: "assets/videos/video-exposition.mp4", title: "La première exposition Caric'Art — retour en images" }] },
     croquis:       { instagram: [], local: [
       { file: "assets/videos/video-personnalites.mp4", title: "De l'esquisse à la caricature" }] },
     commandes:     { instagram: [], local: [
